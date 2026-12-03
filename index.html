@@ -39,13 +39,12 @@
 	<div id="page-wrapper">
 
 		<!-- Header -->
-		<section id="header" style="padding: 50px 0px 20px 0px;">
+		<section id="header" style="padding: 14px 0px 6px 0px;">
 
-			<!-- Logo -->
+			<!-- HV: the name and the title are in the info card below, and the menu is removed.
+			     To bring them back, take this block out of the comment.
 			<h1><a href="index.html">Hien Vu</a></h1>
 			<h3>PhD at Purdue University</h3>
-
-			<!-- Nav -->
 			<nav id="nav">
 				<ul>
 					<li><a href="#">Home</a></li>
@@ -55,6 +54,7 @@
 					<li><a href="#contact">Contact</a></li>
 				</ul>
 			</nav>
+			-->
 
 
 			<!-- Intro -->
@@ -116,9 +116,9 @@
 							<div class="col-4 col-6-medium col-12-small">
 								<header>
 									<div>
-										<h2>About Me</h2>
+										<h2>Hien Vu</h2>
 									</div>
-									<!-- <p>Lorem ipsum dolor sit amet feugiat</p> -->
+									<p class="bio-title">PhD at Purdue University</p>
 								</header>
 								<hvt>
 									I am a PhD in ECE at Purdue University, working with Prof. Younghyun Kim at the NEIS Lab. My research focuses on building wireless sensing systems that work reliably in complex, real-world environments. I design and deploy end-to-end sensing pipelines spanning RF hardware, signal processing, embedded computing, and deep learning.  My recent work includes contactless vital sign monitoring using mmWave radar, centimeter-accurate indoor localization with UWB and multi-view cameras, and energy-autonomous IoT platforms using backscatter communication and wireless power transfer. These systems have been deployed in continuous field operation for thousands of hours and validated under challenging, uncontrolled conditions. 
@@ -144,133 +144,83 @@
 							<header class="major">
 								<h2>Selected Projects</h2>
 							</header>
-							<div class="row">
-
-								<div class="col-4 col-6-medium col-12-small">
-									<section class="box">
-										<header>
-											<h3>DynaBreath: Respiration Sensing for Moving Subjects using mmWave Radar</p>
-										</header>
-										<a class="image featured"><img style="padding: 10px 10px 0px 10px;" src="files/images/mmWave_thumbnail.png" alt="" /></a>
-										<p> 
-											<!-- We developed a mmWave radar system that continuously monitors respiration of freely moving subjects. Our four-stage pipeline extracts angularly-accurate 3D point clouds from a low-cost radar, tracks subject pose using a dual-branch PointNet and ConvLSTM-UNet architecture, imposes temporal correspondence on frame-varying point clouds through anchor-based spatial encoding, and extracts millimeter-scale respiratory signals. The system achieves less than 5 cm pose error and less than 3 BPM respiration error on moving targets. -->
-											We developed a mmWave radar system that continuously monitors respiration of freely moving subjects. The core challenge is that subject motion destroys temporal correspondence in radar point clouds, making traditional approaches fail when targets are mobile. Our system uses a four-stage feedforward pipeline: signal processing for angularly-accurate 3D point cloud extraction from a low-cost radar, dual-branch pose tracking combining PointNet-based estimation with ConvLSTM-UNet trajectory prediction, anchor-based spatial encoding for temporal correspondence, and spatial-temporal deep learning for millimeter-scale respiration extraction. The system achieves less than 5 cm pose tracking error and less than 3 BPM respiration error on moving targets, with 3x to 4x improvement in downstream task performance over the best reimplemented baselines.
-											This work has been accepted to ACM SenSys 2027.
-										</p>
-										<footer>
-											<!-- <ul class="actions">
-												<li><a href="https://engineering.purdue.edu/neis/research/projects/mmcows.html" class="button alt">Find out more</a></li>
-											</ul> -->
-										</footer>
-									</section>
+							<!-- HV: one card per project: a picture or GIF on the left; the whole card opens the project's page through the title's link, and the buttons stay links of their own; the venue line and the link buttons of its paper follow the text. Publications below lists every paper again with its authors. The earlier grid of boxes with the full texts is in backup/index_before_project_rows.html. -->
+							<div class="project-list">
+								<div class="project-row">
+									<div class="project-thumb"><img src="files/images/dynabreath.gif" alt="A radar faces a walking person and the respiration waveform appears beside it" /></div>
+									<div class="project-body">
+										<h3><a href="pages/dynabreath/index.html">DynaBreath: Motion-Robust mmWave Respiration Monitoring</a></h3>
+										<p>DynaBreath is a mmWave radar system that continuously monitors respiration of freely moving subjects. It processes the radar signal in 3D in a frame that moves with the torso, so body motion cancels and breathing remains. Against six existing methods it cuts the respiration rate error by 3× and delivers a usable waveform up to 6.2× more often, in real time on an embedded board.</p>
+										<div class="project-meta">ACM SenSys 2027, acceptance rate 17.7%, patent pending</div>
+										<div class="project-links">
+											<a class="button small alt" href="https://www.dropbox.com/scl/fi/382jl0op3qwwxq76gdel0/SenSys27.pdf?rlkey=lj5a0izii9t85ce5jd2krq9r1&st=k81uirmi&dl=1">PDF</a>
+										</div>
+									</div>
 								</div>
-
-
-								<div class="col-4 col-6-medium col-12-small">
-									<section class="box">
-										<header>
-											<h3>MmCows: Large-Scale Multimodal Sensing Platform for Behavior Monitoring</p>
-										</header>
-										<a class="image featured"><img style="padding: 10px 10px 0px 10px;" src="files/images/MmCows_thumbnail.png" alt="" /></a>
-										<p> 
-											MmCows is a multimodal sensing platform for continuous behavior monitoring in uncontrolled environments. The system integrates nine synchronized sensor modalities including UWB localization, IMU, multi-view RGB cameras, and environmental sensors. We developed centimeter-accurate UWB 3D tracking with dynamic anchor selection for NLOS mitigation, multi-view triangulation with automatic outlier rejection, and a multimodal fusion pipeline for real-time activity classification. The dataset spans 14 days with 4.8M frames. Published as a Spotlight paper at NeurIPS 2024.
-											<!-- MmCows is a multimodal sensing platform and benchmark designed for continuous behavior monitoring in uncontrolled environments. The system integrates nine sensor modalities including UWB-based 3D localization, IMU, barometer, body temperature, multi-view RGB cameras, and environmental sensors, all synchronized through a custom cross-modal timing protocol. We developed centimeter-accurate indoor localization using UWB time-of-flight ranging with dynamic anchor group selection for NLOS mitigation, multi-view 3D triangulation with automatic outlier rejection, and a multimodal fusion pipeline for real-time activity classification. The dataset spans 14 days of continuous operation with 4.8M image frames and 213,000 annotated bounding boxes. Published as a Spotlight paper at NeurIPS 2024. -->
-										</p>
-										<footer>
-											<ul class="actions">
-												<li><a href="https://engineering.purdue.edu/neis/research/projects/mmcows.html" class="button alt">Find out more</a></li>
-											</ul>
-										</footer>
-									</section>
+								<div class="project-row">
+									<div class="project-thumb"><img src="files/images/MmCows_thumbnail.png" alt="A dairy cow with the sensors of the MmCows dataset" /></div>
+									<div class="project-body">
+										<h3><a href="https://engineering.purdue.edu/neis/research/projects/mmcows.html">MmCows: Large-Scale Multimodal Sensing Platform for Behavior Monitoring</a></h3>
+										<p>MmCows is a multimodal sensing platform for continuous behavior monitoring in uncontrolled environments. The system integrates nine synchronized sensor modalities including UWB localization, IMU, multi-view RGB cameras, and environmental sensors. The released dataset spans 14 days with 4.8M frames and centimeter-accurate UWB 3D tracking.</p>
+										<div class="project-meta">NeurIPS 2024, spotlight paper, acceptance rate 25.3%</div>
+										<div class="project-links">
+											<a class="button small alt" href="https://engineering.purdue.edu/neis/research/projects/mmcows.html">Website</a>
+											<a class="button small alt" href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/6d8f3f71b22f9d2e9320d7bdb73acea7-Abstract-Datasets_and_Benchmarks_Track.html">Publisher</a>
+											<a class="button small alt" href="https://www.dropbox.com/scl/fi/v6la2ydf9biwo1w7e76ck/MmCows_dataset.pdf?rlkey=ay6d407gtlgrjuit8cy4yiatv&st=zfhsxdw7&dl=1">PDF main</a>
+											<a class="button small alt" href="https://www.dropbox.com/scl/fi/86fx179015w424iy36ehj/MmCows_supplementary.pdf?rlkey=79z3ykysdqgm76xk8qbhezvte&st=mymy14cp&dl=1">PDF sub</a>
+											<a class="button small alt" href="https://www.dropbox.com/scl/fi/g466wu7mhuygx9ybh5nr9/MmCows_poster.pdf?rlkey=vqf6qt4md3xd86frsl70i08h9&st=g1z36kzr&dl=1">Poster</a>
+											<a class="button small alt" href="files/misc/MmCows_slides.pdf">Slides</a>
+										</div>
+									</div>
 								</div>
-
-
-								<div class="col-4 col-6-medium col-12-small">
-									<section class="box">
-										<header>
-											<h3>eTag: Energy-Neutral Wearable IoT Platform with Wireless Power and RFID</p>
-										</header>
-										<a class="image featured"><img style="padding: 10px 10px 0px 10px;" src="files/images/etag.png" alt="" /></a>
-										<p> 
-											eTag is an energy-autonomous wearable IoT sensor that operates indefinitely without battery replacement. It uses a two-hop communication topology (LF backscatter to LoRa to cloud) achieving greater than 99% uplink reliability. A shared-coil RF architecture multiplexes RFID scanning and wireless charging on a single antenna, reducing hardware size by 70%. The embedded firmware reduces energy consumption by 15x, and a closed-loop wireless charging controller handles 20 to 70 cm variable coupling distances. Seven prototypes ran continuously for over 2,000 hours. Published at ACM MobiCom 2023.
-											<!-- eTag is an energy-autonomous wearable sensing platform that operates indefinitely without battery replacement. The system uses RFID backscatter for sensing and LoRa for data uplink, creating a two-hop communication topology (LF backscatter to LoRa to cloud) that achieves greater than 99% uplink reliability. A key contribution is a shared-coil RF architecture that multiplexes RFID scanning and inductive wireless charging on a single antenna, eliminating mutual coupling interference and reducing the hardware footprint by 70% compared to conventional dual-coil designs. The embedded firmware on an STM32 LoRa SoC implements an optimized RFID protocol that reduces energy consumption by 15x, and a closed-loop wireless charging controller adapts transmit power based on real-time device telemetry across 20 to 70 cm variable coupling distances. Seven prototypes were fabricated and field-deployed for over 2,000 hours of continuous, maintenance-free operation. Published at ACM MobiCom 2023. -->
-										</p>
-										<footer>
-											<ul class="actions">
-												<!-- <li><a href="https://www.dropbox.com/scl/fi/u3yf3z5c5z2ogj0otzvlh/MobiCom23.pdf?rlkey=tadvmqk7tgmmq2fmtlvgmvt2s&dl=1" class="button alt">Find out more</a></li> -->
-												<li><a href="https://dl.acm.org/doi/10.1145/3570361.3613262" class="button alt">Find out more</a></li>
-											</ul>
-										</footer>
-									</section>
+								<div class="project-row">
+									<div class="project-thumb"><img src="files/images/etag.png" alt="The eTag system: ear tag, wireless charger, injected temperature sensor and LoRa gateway" /></div>
+									<div class="project-body">
+										<h3><a href="https://dl.acm.org/doi/10.1145/3570361.3613262">eTag: Energy-Neutral Wearable IoT Platform with Wireless Power and RFID</a></h3>
+										<p>eTag is an energy-autonomous wearable IoT sensor that operates indefinitely without battery replacement. It uses a two-hop communication topology (LF backscatter to LoRa to cloud) achieving greater than 99% uplink reliability. Seven prototypes ran continuously for over 2,000 hours.</p>
+										<div class="project-meta">ACM MobiCom 2023, acceptance rate 24%</div>
+										<div class="project-links">
+											<a class="button small alt" href="https://dl.acm.org/doi/10.1145/3570361.3613262">Publisher</a>
+											<a class="button small alt" href="https://www.dropbox.com/scl/fi/u3yf3z5c5z2ogj0otzvlh/MobiCom23.pdf?rlkey=tadvmqk7tgmmq2fmtlvgmvt2s&st=52aft6n7&dl=1">PDF</a>
+											<a class="button small alt" href="https://www.dropbox.com/scl/fo/f5gdgto2hhve1o1640eoi/AP4o-ZFN95jpjE65LvuLLLc?rlkey=qdwfuu2wbnz1fyqw66nadlu9f&dl=0">Slides</a>
+											<a class="button small alt" href="https://www.dropbox.com/scl/fo/f5gdgto2hhve1o1640eoi/AP4o-ZFN95jpjE65LvuLLLc?rlkey=qdwfuu2wbnz1fyqw66nadlu9f&dl=0">Poster</a>
+										</div>
+									</div>
 								</div>
-
-
-								<!-- <div class="col-4 col-6-medium col-12-small">
-									<section class="box">
-										<header>
-											<h3>Pre-heating for Li-ion Battery Pack</p>
-										</header>
-										<a class="image featured"><img style="padding: 10px 10px 0px 10px;" src="files/images/heating.png" alt="" /></a>
-										<p> 
-											This project addresses the challenges of pre-heating for Li-ion batteries in sub-zero conditions. We divided the cells into different groups and strategically transferred electrical energy between these groups. As the cells heat up during this transfer process, their SOC levels are balanced by effectively controlling the electrical current direction using our proposed four-state control policy. This technique achieved both temperature and SOC uniformity throughout the process and even for an extended duration after preheating, while does not requiring precise characterization of the thermal-electrochemical properties of the cells.
-										</p>
-										<footer>
-											<ul class="actions">
-												<li><a href="https://www.sciencedirect.com/science/article/pii/S2352152X22025087?dgcid=author" class="button alt">Find out more</a></li>
-											</ul>
-										</footer>
-									</section>
+								<!-- <div class="project-row">
+									<div class="project-thumb"><img src="files/images/heating.png" alt="Cell groups of a Li-ion battery pack" /></div>
+									<div class="project-body">
+										<h3><a href="https://www.sciencedirect.com/science/article/pii/S2352152X22025087?dgcid=author">Pre-heating for Li-ion Battery Pack</a></h3>
+										<p>This project addresses the challenges of pre-heating for Li-ion batteries in sub-zero conditions. We divided the cells into different groups and strategically transferred electrical energy between these groups.</p>
+									</div>
 								</div> -->
-
-
-								<div class="col-4 col-6-medium col-12-small">
-									<section class="box">
-										<header>
-											<h3>Real-Time 9-DOF IMU Fusion on RISC-V for AR/VR Pose Tracking</p>
-										</header>
-										<a class="image featured"><img style="padding: 10px 10px 0px 10px;" src="files/images/slam.png" alt="" /></a>
-										<p> We implemented an Extended Kalman Filter on a RISC-V microcontroller to fuse data from a 9-DOF inertial measurement unit (accelerometer, gyroscope, magnetometer), achieving real-time, drift-corrected 3D pose estimation. The system was integrated with Parallel Tracking and Mapping (PTAM) for visual-inertial odometry in augmented reality applications. The EKF implementation was optimized for the constrained computational resources of the RISC-V platform and was subsequently integrated into a custom chip design.</p>
-										<footer>
-											<ul class="actions">
-												<li><a href="pages/visual-slam.html" class="button alt">Find out more</a></li>
-											</ul>
-										</footer>
-									</section>
+								<div class="project-row">
+									<div class="project-thumb"><img src="files/images/slam.png" alt="Head tracking with an IMU on a headset" /></div>
+									<div class="project-body">
+										<h3><a href="pages/visual-slam.html">Real-Time 9-DOF IMU Fusion on RISC-V for AR/VR Pose Tracking</a></h3>
+										<p>We implemented an Extended Kalman Filter on a RISC-V microcontroller to fuse data from a 9-DOF inertial measurement unit (accelerometer, gyroscope, magnetometer), achieving real-time, drift-corrected 3D pose estimation. The implementation was optimized for the constrained computational resources of the RISC-V platform and was subsequently integrated into a custom chip design.</p>
+									</div>
 								</div>
-
-
-								<div class="col-4 col-6-medium col-12-small">
-									<section class="box">
-										<header>
-											<h3>840W Conformal Wearable Power System with DoD Technology Transfer</p>
-										</header>
-										<a class="image featured"><img style="padding: 10px 10px 0px 10px;" src="files/images/cwb.png" alt="" /></a>
-										<p> We developed a high-energy wearable power system in a flexible, conformal form factor, capable of delivering 840W in repeated 5-second discharge pulses. The system uses a cascade multiphase DC-DC converter with a bidirectional buck-boost control policy that maintains uninterrupted power delivery under rapidly changing load conditions. The design was taken through the full product lifecycle from initial prototype through DoD qualification testing, ultimately passing all requirements and achieving successful technology transfer to a defense contractor. Several critical performance specifications were exceeded during qualification.</p>
-										<footer>
-											<ul class="actions">
-												<li><a href="pages/cwb-heess.html" class="button alt">Find out more</a></li>
-											</ul>
-										</footer>
-									</section>
+								<div class="project-row">
+									<div class="project-thumb"><img src="files/images/cwb.png" alt="A soldier's equipment powered by a conformal wearable battery" /></div>
+									<div class="project-body">
+										<h3><a href="pages/cwb-heess.html">840W Conformal Wearable Power System with DoD Technology Transfer</a></h3>
+										<p>We developed a high-energy wearable power system in a flexible, conformal form factor, capable of delivering 840W in repeated 5-second discharge pulses. The design was taken through the full product lifecycle from initial prototype through DoD qualification testing, ultimately passing all requirements and achieving successful technology transfer to a defense contractor.</p>
+										<div class="project-meta">IEEE Design & Test 2022</div>
+										<div class="project-links">
+											<a class="button small alt" href="https://ieeexplore.ieee.org/document/9781313">Publisher</a>
+											<a class="button small alt" href="https://www.dropbox.com/scl/fi/e42y07o0tkmqw0n0k5g05/DesignTest22.pdf?rlkey=501d2us1dhv1zxigodxcxz9vx&dl=1">PDF</a>
+											<a class="button small alt" href="https://www.dropbox.com/scl/fi/unyqsobl6t9jusa9z1nhy/2021DACYFPoster.pdf?rlkey=rb84p8r9mmax59b5jw0qpudtx&dl=1">Poster</a>
+										</div>
+									</div>
 								</div>
-
-								<div class="col-4 col-6-medium col-12-small">
-									<section class="box">
-										<header>
-											<h3>High-Speed FPGA-Based 512GB SLC-NAND Flash Storage System</p>
-										</header>
-										<a class="image featured"><img style="padding: 10px 10px 0px 10px;" src="files/images/plp.png" alt="" /></a>
-										<p> We designed and implemented a high-speed storage system consisting of an FPGA controller and 512GB of SLC-NAND flash memory across 16 ICs, meeting timing closure and signal integrity requirements for over 1,000 components. The project also included a dynamic voltage-scaling power backup system to protect data integrity during power loss events, extending capacitor lifespan for reliable operation.
-										</p>
-										<footer>
-											<ul class="actions">
-												<li><a href="pages/spartan-ssd.html" class="button alt">Find out more</a></li>
-											</ul>
-										</footer>
-									</section>
+								<div class="project-row">
+									<div class="project-thumb"><img src="files/images/plp.png" alt="The storage board with an FPGA and 16 flash ICs" /></div>
+									<div class="project-body">
+										<h3><a href="pages/spartan-ssd.html">High-Speed FPGA-Based 512GB SLC-NAND Flash Storage System</a></h3>
+										<p>We designed and implemented a high-speed storage system consisting of an FPGA controller and 512GB of SLC-NAND flash memory across 16 ICs, meeting timing closure and signal integrity requirements for over 1,000 components. The project also included a dynamic voltage-scaling power backup system to protect data integrity during power loss events, extending capacitor lifespan for reliable operation.</p>
+									</div>
 								</div>
-
-								
 							</div>
 						</section>
 

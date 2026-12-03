@@ -2735,3 +2735,149 @@ input, select, textarea {
 			}
 
 	}
+
+/* HV: Project cards (Selected Projects) ====================== */
+/* One card per project: a picture or GIF on the left, then the title, the text, the venue line
+   and the link buttons. The whole card is a link to the project's page: the title's link is
+   stretched over the card (its :after), and the buttons lie above it, so each button still opens
+   its own link. Change the card height in .project-row. */
+
+	.project-list {
+		display: flex;
+		flex-direction: column;
+		gap: 1.1em;
+	}
+
+	.project-row {
+		position: relative;
+		display: flex;
+		align-items: stretch;
+		min-height: 2.4in;
+		background: #ffffff;
+		border-bottom: solid 1px #ccc;
+		transition: box-shadow 0.2s ease;
+	}
+
+		.project-row:hover {
+			box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+		}
+
+	.project-thumb {
+		flex: 0 0 3.6in;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0.6em 0.9em;
+	}
+
+		.project-thumb img {
+			display: block;
+			max-width: 100%;
+			max-height: 2.15in;
+			object-fit: contain;
+		}
+
+	.project-body {
+		flex: 1 1 auto;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		padding: 1.2em 1.75em 1.2em 0.75em;
+	}
+
+		.project-body h3 {
+			margin: 0 0 0.3em 0;
+			font-size: 1.3em;
+			line-height: 1.25em;
+		}
+
+		.project-body h3 a {
+			transition: color 0.2s ease;
+		}
+
+		.project-body h3 a:after {
+			content: '';
+			position: absolute;
+			top: 0;
+			right: 0;
+			bottom: 0;
+			left: 0;
+			z-index: 1;
+		}
+
+		.project-row:hover h3 a {
+			color: #e53359;
+		}
+
+		.project-body p {
+			margin: 0 0 0.45em 0;
+			line-height: 1.4em;
+		}
+
+		.project-meta {
+			font-weight: 400;
+			color: #e53359;
+			line-height: 1.4em;
+		}
+
+		.project-links {
+			position: relative;
+			z-index: 2;
+			margin-top: 0.45em;
+			line-height: 1.9em;
+		}
+
+	@media screen and (max-width: 736px) {
+
+		.project-row {
+			flex-direction: column;
+		}
+
+		.project-thumb {
+			flex: 0 0 auto;
+		}
+
+		.project-body {
+			padding: 0.2em 1.25em 1.25em 1.25em;
+		}
+
+	}
+
+/* HV: Header without the name and the menu ====================== */
+/* The name and the title are in the info card, so the header shows only the three topics, in a
+   lower band. Screens that hide the topics (980px and less) hide the whole header, and the
+   template's menu button for small screens is off, because the page has no menu. */
+
+	#titleBar, #navPanel {
+		display: none !important;
+	}
+
+	#intro section {
+		margin-top: 0.5em;
+		padding: 0.9em 0;
+	}
+
+	#intro .icon.featured {
+		font-size: 0.5em;
+	}
+
+	#intro h2 {
+		font-size: 1.3em;
+	}
+
+	.box.post header > p.bio-title {
+		margin: 0.35em 0 0 0;
+		font-size: 1.25em;
+		font-weight: 400;
+		font-style: normal;
+		color: #252122;
+	}
+
+	@media screen and (max-width: 980px) {
+
+		#header {
+			display: none;
+		}
+
+	}

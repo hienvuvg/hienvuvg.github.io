@@ -1,0 +1,609 @@
+<!DOCTYPE HTML>
+<!--
+	Dopetrope by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+
+<head>
+	<title>Hien Vu</title>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<link rel="stylesheet" href="assets/css/main.css" />
+</head>
+
+<body class="homepage is-preload">
+
+	<script> /*HV: 10/17/24: Open internal links in the same tab while external links in new tabs*/
+		function targetBlank() {
+			var internal = new RegExp("^.*#.*$", "i");
+			var a = document.getElementsByTagName('a'); // Grab every link on the page
+			for (var i = 0; i < a.length; i++) {
+				var href = a[i].href; // Get the href of each link
+				if (!internal.test(href) && !href.startsWith(window.location.origin)) { 
+					// If it doesn't contain a hash and is an external link
+					a[i].setAttribute('target', '_blank'); // Set target to _blank
+					a[i].setAttribute('rel', 'noopener noreferrer');
+				} else {
+					// Ensure internal links do not have a target attribute
+					a[i].removeAttribute('target');
+				}
+			}
+		}
+
+		window.onload = targetBlank;
+	</script>
+
+
+	<div id="page-wrapper">
+
+		<!-- Header -->
+		<section id="header" style="padding: 50px 0px 20px 0px;">
+
+			<!-- Logo -->
+			<h1><a href="index.html">Hien Vu</a></h1>
+			<h3>PhD at Purdue University</h3>
+
+			<!-- Nav -->
+			<nav id="nav">
+				<ul>
+					<li><a href="#">Home</a></li>
+					<li><a href="#bio">About me</a></li>
+					<li><a href="#projects">Projects</a></li>
+					<li><a href="#publications">Publications</a></li>
+					<li><a href="#contact">Contact</a></li>
+				</ul>
+			</nav>
+
+
+			<!-- Intro -->
+			<!-- Link for icons -->
+			<!-- https://fontawesome.com/icons/battery-half?s=solid -->
+			<!-- content: icon solid featured + color "alt" + icon_code + size "fa-xs"-->
+			<section id="intro" class="container">
+				<div class="row">
+					<div class="col-4 col-12-medium">
+						<section class="first">
+							<i class="icon solid featured alt1 fa-wifi fa-xs"></i>
+							<header>
+								<h2>Wireless Sensing</h2>
+							</header>
+						</section>
+					</div>
+					<!-- <div class="col-4 col-12-medium">
+						<section class="middle">
+							<i class="icon solid featured alt fa-battery-half fa-xs"></i>
+							<header>
+								<h2>Low-Power Systems</h2>
+							</header>
+						</section>
+					</div> -->
+					<div class="col-4 col-12-medium">
+						<section class="middle">
+							<i class="icon solid featured alt fa-brain fa-xs"></i>
+							<header>
+								<h2>Machine Learning</h2>
+							</header>
+						</section>
+					</div>
+					<div class="col-4 col-12-medium">
+						<section class="last">
+							<i class="icon solid featured alt2 fa-microchip fa-xs"></i>
+							<header>
+								<h2>Embedded Computing</h2>
+							</header>
+						</section>
+					</div>
+				</div>
+			</section>
+
+		</section>
+
+		<!-- Main -->
+		<section id="main">
+
+			<div class="container">
+				<article class="box post" id="bio">
+					<!-- <a href="#" class="image featured"><img src="files/images/pic01.jpg" alt="" /></a> -->
+
+					<div>
+						<img class="author-img" src="files/profile/me.jpeg" alt="" />
+					</div>
+
+					<div class="row">
+						<div class="col">
+							<div class="col-4 col-6-medium col-12-small">
+								<header>
+									<div>
+										<h2>About Me</h2>
+									</div>
+									<!-- <p>Lorem ipsum dolor sit amet feugiat</p> -->
+								</header>
+								<hvt>
+									I am a PhD in ECE at Purdue University, working with Prof. Younghyun Kim at the NEIS Lab. My research focuses on building wireless sensing systems that work reliably in complex, real-world environments. I design and deploy end-to-end sensing pipelines spanning RF hardware, signal processing, embedded computing, and deep learning.  My recent work includes contactless vital sign monitoring using mmWave radar, centimeter-accurate indoor localization with UWB and multi-view cameras, and energy-autonomous IoT platforms using backscatter communication and wireless power transfer. These systems have been deployed in continuous field operation for thousands of hours and validated under challenging, uncontrolled conditions. 
+									<!-- I have published at  ACM MobiCom, NeurIPS, and the Journal of Energy Storage, among others. Previously, I completed an MSc at UW-Madison, an MSc at Soongsil University (Seoul), and a BSc at Hanoi University of Science and Technology. -->
+								</p>
+
+								<ul class="social">
+									<li><a class="icon brands fa-linkedin" href="https://www.linkedin.com/in/hienvuvg"><span class="label">LinkedIn</span></a></li>
+									<li><a class="icon brands fa-github" href="https://github.com/hienvuvg"><span class="label">Twitter</span></a></li>
+									<li><a class="icon brands fa-google" href="https://scholar.google.com/citations?user=TlFWZ8QAAAAJ&hl=en"><span class="label">Google Scholar</span></a></li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</article>
+
+
+				<div class="row">
+					<div class="col-12">
+
+						<!-- Portfolio -->
+						<section id="projects">
+							<header class="major">
+								<h2>Selected Projects</h2>
+							</header>
+							<div class="row">
+
+								<div class="col-4 col-6-medium col-12-small">
+									<section class="box">
+										<header>
+											<h3>DynaBreath: Respiration Sensing for Moving Subjects using mmWave Radar</p>
+										</header>
+										<a class="image featured"><img style="padding: 10px 10px 0px 10px;" src="files/images/mmWave_thumbnail.png" alt="" /></a>
+										<p> 
+											<!-- We developed a mmWave radar system that continuously monitors respiration of freely moving subjects. Our four-stage pipeline extracts angularly-accurate 3D point clouds from a low-cost radar, tracks subject pose using a dual-branch PointNet and ConvLSTM-UNet architecture, imposes temporal correspondence on frame-varying point clouds through anchor-based spatial encoding, and extracts millimeter-scale respiratory signals. The system achieves less than 5 cm pose error and less than 3 BPM respiration error on moving targets. -->
+											We developed a mmWave radar system that continuously monitors respiration of freely moving subjects. The core challenge is that subject motion destroys temporal correspondence in radar point clouds, making traditional approaches fail when targets are mobile. Our system uses a four-stage feedforward pipeline: signal processing for angularly-accurate 3D point cloud extraction from a low-cost radar, dual-branch pose tracking combining PointNet-based estimation with ConvLSTM-UNet trajectory prediction, anchor-based spatial encoding for temporal correspondence, and spatial-temporal deep learning for millimeter-scale respiration extraction. The system achieves less than 5 cm pose tracking error and less than 3 BPM respiration error on moving targets, with 3x to 4x improvement in downstream task performance over the best reimplemented baselines.
+											This work has been accepted to ACM SenSys 2027.
+										</p>
+										<footer>
+											<!-- <ul class="actions">
+												<li><a href="https://engineering.purdue.edu/neis/research/projects/mmcows.html" class="button alt">Find out more</a></li>
+											</ul> -->
+										</footer>
+									</section>
+								</div>
+
+
+								<div class="col-4 col-6-medium col-12-small">
+									<section class="box">
+										<header>
+											<h3>MmCows: Large-Scale Multimodal Sensing Platform for Behavior Monitoring</p>
+										</header>
+										<a class="image featured"><img style="padding: 10px 10px 0px 10px;" src="files/images/MmCows_thumbnail.png" alt="" /></a>
+										<p> 
+											MmCows is a multimodal sensing platform for continuous behavior monitoring in uncontrolled environments. The system integrates nine synchronized sensor modalities including UWB localization, IMU, multi-view RGB cameras, and environmental sensors. We developed centimeter-accurate UWB 3D tracking with dynamic anchor selection for NLOS mitigation, multi-view triangulation with automatic outlier rejection, and a multimodal fusion pipeline for real-time activity classification. The dataset spans 14 days with 4.8M frames. Published as a Spotlight paper at NeurIPS 2024.
+											<!-- MmCows is a multimodal sensing platform and benchmark designed for continuous behavior monitoring in uncontrolled environments. The system integrates nine sensor modalities including UWB-based 3D localization, IMU, barometer, body temperature, multi-view RGB cameras, and environmental sensors, all synchronized through a custom cross-modal timing protocol. We developed centimeter-accurate indoor localization using UWB time-of-flight ranging with dynamic anchor group selection for NLOS mitigation, multi-view 3D triangulation with automatic outlier rejection, and a multimodal fusion pipeline for real-time activity classification. The dataset spans 14 days of continuous operation with 4.8M image frames and 213,000 annotated bounding boxes. Published as a Spotlight paper at NeurIPS 2024. -->
+										</p>
+										<footer>
+											<ul class="actions">
+												<li><a href="https://engineering.purdue.edu/neis/research/projects/mmcows.html" class="button alt">Find out more</a></li>
+											</ul>
+										</footer>
+									</section>
+								</div>
+
+
+								<div class="col-4 col-6-medium col-12-small">
+									<section class="box">
+										<header>
+											<h3>eTag: Energy-Neutral Wearable IoT Platform with Wireless Power and RFID</p>
+										</header>
+										<a class="image featured"><img style="padding: 10px 10px 0px 10px;" src="files/images/etag.png" alt="" /></a>
+										<p> 
+											eTag is an energy-autonomous wearable IoT sensor that operates indefinitely without battery replacement. It uses a two-hop communication topology (LF backscatter to LoRa to cloud) achieving greater than 99% uplink reliability. A shared-coil RF architecture multiplexes RFID scanning and wireless charging on a single antenna, reducing hardware size by 70%. The embedded firmware reduces energy consumption by 15x, and a closed-loop wireless charging controller handles 20 to 70 cm variable coupling distances. Seven prototypes ran continuously for over 2,000 hours. Published at ACM MobiCom 2023.
+											<!-- eTag is an energy-autonomous wearable sensing platform that operates indefinitely without battery replacement. The system uses RFID backscatter for sensing and LoRa for data uplink, creating a two-hop communication topology (LF backscatter to LoRa to cloud) that achieves greater than 99% uplink reliability. A key contribution is a shared-coil RF architecture that multiplexes RFID scanning and inductive wireless charging on a single antenna, eliminating mutual coupling interference and reducing the hardware footprint by 70% compared to conventional dual-coil designs. The embedded firmware on an STM32 LoRa SoC implements an optimized RFID protocol that reduces energy consumption by 15x, and a closed-loop wireless charging controller adapts transmit power based on real-time device telemetry across 20 to 70 cm variable coupling distances. Seven prototypes were fabricated and field-deployed for over 2,000 hours of continuous, maintenance-free operation. Published at ACM MobiCom 2023. -->
+										</p>
+										<footer>
+											<ul class="actions">
+												<!-- <li><a href="https://www.dropbox.com/scl/fi/u3yf3z5c5z2ogj0otzvlh/MobiCom23.pdf?rlkey=tadvmqk7tgmmq2fmtlvgmvt2s&dl=1" class="button alt">Find out more</a></li> -->
+												<li><a href="https://dl.acm.org/doi/10.1145/3570361.3613262" class="button alt">Find out more</a></li>
+											</ul>
+										</footer>
+									</section>
+								</div>
+
+
+								<!-- <div class="col-4 col-6-medium col-12-small">
+									<section class="box">
+										<header>
+											<h3>Pre-heating for Li-ion Battery Pack</p>
+										</header>
+										<a class="image featured"><img style="padding: 10px 10px 0px 10px;" src="files/images/heating.png" alt="" /></a>
+										<p> 
+											This project addresses the challenges of pre-heating for Li-ion batteries in sub-zero conditions. We divided the cells into different groups and strategically transferred electrical energy between these groups. As the cells heat up during this transfer process, their SOC levels are balanced by effectively controlling the electrical current direction using our proposed four-state control policy. This technique achieved both temperature and SOC uniformity throughout the process and even for an extended duration after preheating, while does not requiring precise characterization of the thermal-electrochemical properties of the cells.
+										</p>
+										<footer>
+											<ul class="actions">
+												<li><a href="https://www.sciencedirect.com/science/article/pii/S2352152X22025087?dgcid=author" class="button alt">Find out more</a></li>
+											</ul>
+										</footer>
+									</section>
+								</div> -->
+
+
+								<div class="col-4 col-6-medium col-12-small">
+									<section class="box">
+										<header>
+											<h3>Real-Time 9-DOF IMU Fusion on RISC-V for AR/VR Pose Tracking</p>
+										</header>
+										<a class="image featured"><img style="padding: 10px 10px 0px 10px;" src="files/images/slam.png" alt="" /></a>
+										<p> We implemented an Extended Kalman Filter on a RISC-V microcontroller to fuse data from a 9-DOF inertial measurement unit (accelerometer, gyroscope, magnetometer), achieving real-time, drift-corrected 3D pose estimation. The system was integrated with Parallel Tracking and Mapping (PTAM) for visual-inertial odometry in augmented reality applications. The EKF implementation was optimized for the constrained computational resources of the RISC-V platform and was subsequently integrated into a custom chip design.</p>
+										<footer>
+											<ul class="actions">
+												<li><a href="pages/visual-slam.html" class="button alt">Find out more</a></li>
+											</ul>
+										</footer>
+									</section>
+								</div>
+
+
+								<div class="col-4 col-6-medium col-12-small">
+									<section class="box">
+										<header>
+											<h3>840W Conformal Wearable Power System with DoD Technology Transfer</p>
+										</header>
+										<a class="image featured"><img style="padding: 10px 10px 0px 10px;" src="files/images/cwb.png" alt="" /></a>
+										<p> We developed a high-energy wearable power system in a flexible, conformal form factor, capable of delivering 840W in repeated 5-second discharge pulses. The system uses a cascade multiphase DC-DC converter with a bidirectional buck-boost control policy that maintains uninterrupted power delivery under rapidly changing load conditions. The design was taken through the full product lifecycle from initial prototype through DoD qualification testing, ultimately passing all requirements and achieving successful technology transfer to a defense contractor. Several critical performance specifications were exceeded during qualification.</p>
+										<footer>
+											<ul class="actions">
+												<li><a href="pages/cwb-heess.html" class="button alt">Find out more</a></li>
+											</ul>
+										</footer>
+									</section>
+								</div>
+
+								<div class="col-4 col-6-medium col-12-small">
+									<section class="box">
+										<header>
+											<h3>High-Speed FPGA-Based 512GB SLC-NAND Flash Storage System</p>
+										</header>
+										<a class="image featured"><img style="padding: 10px 10px 0px 10px;" src="files/images/plp.png" alt="" /></a>
+										<p> We designed and implemented a high-speed storage system consisting of an FPGA controller and 512GB of SLC-NAND flash memory across 16 ICs, meeting timing closure and signal integrity requirements for over 1,000 components. The project also included a dynamic voltage-scaling power backup system to protect data integrity during power loss events, extending capacitor lifespan for reliable operation.
+										</p>
+										<footer>
+											<ul class="actions">
+												<li><a href="pages/spartan-ssd.html" class="button alt">Find out more</a></li>
+											</ul>
+										</footer>
+									</section>
+								</div>
+
+								
+							</div>
+						</section>
+
+					</div>
+					<div class="col-12">
+
+						<!-- Blog -->
+
+
+					</div>
+				</div>
+
+				<article class="box post" id="publications">
+					<!-- <a href="#" class="image featured"><img src="files/images/pic01.jpg" alt="" /></a> -->
+					<header>
+						<h2>Publications</h2>
+						<!-- <p>Lorem ipsum dolor sit amet feugiat</p> -->
+					</header>
+		
+					<section>
+							<strong>
+
+							<div class="list__item">
+								<article class="archive__item" itemscope="" itemtype="http://schema.org/CreativeWork">
+									<h3 class="archive__item-title" itemprop="headline" style="text-decoration:none; margin-bottom:-5px;">DynaBreath: Motion-Robust mmWave Respiration Monitoring</h3>
+									<p><u>Hien Vu</u>, and Younghyun Kim</br>
+									ACM SenSys 2027, acceptance rate 17.7%, patent pending
+									<br/>
+									<a class="button small alt" href="https://www.dropbox.com/scl/fi/382jl0op3qwwxq76gdel0/SenSys27.pdf?rlkey=lj5a0izii9t85ce5jd2krq9r1&st=k81uirmi&dl=1">PDF</a>
+								</article>
+							</div>
+							</br>
+
+							<div class="list__item">
+								<article class="archive__item" itemscope="" itemtype="http://schema.org/CreativeWork">
+									<h3 class="archive__item-title" itemprop="headline" style="text-decoration:none; margin-bottom:-5px;">FRONTIER: LLM-Driven Agentic Digital Twins for Dairy Housing—From Data-Rich Facilities to Intelligent Controlled Environmental Systems</h3>
+									<p>Christopher Y. Choi, Sahitha L. Karapitiya, Trey Standiford, Dimuth Panditharatne, Neslihan Akdeniz, Unmesh Raskar, Blerina Gkotse, Hanwook Chung, Bhuvana Krishnaswamy, <u>Hien Vu</u>, and Younghyun Kim.</br>
+									American Society of Agricultural and Biological Engineers, 2026
+									<br/>
+									<a class="button small alt" href="https://elibrary.asabe.org/abstract.asp?aid=55891">Publisher</a>
+								</article>
+							</div>
+							</br>
+
+
+							<div class="list__item">
+								<article class="archive__item" itemscope="" itemtype="http://schema.org/CreativeWork">
+									<h3 class="archive__item-title" itemprop="headline" style="text-decoration:none; margin-bottom:-5px;">MooBot: RAG-based Video Querying System for Dairy Cattle Behavior and Health Insights</h3>
+									<p>Unmesh Raskar, Omkar Prabhune, <u>Hien Vu</u>, and Younghyun Kim</br>
+									CVPR Workshop 2025
+									<br/>
+									<a class="button small alt" href="https://par.nsf.gov/biblio/10612104-moobot-rag-based-video-querying-system-dairy-cattle-behavior-health-insights">Publisher</a>
+								</article>
+							</div>
+							</br>
+
+							<div class="list__item">
+								<article class="archive__item" itemscope="" itemtype="http://schema.org/CreativeWork">
+									<h3 class="archive__item-title" itemprop="headline" style="text-decoration:none; margin-bottom:-5px;">MmCows: A Multimodal Dataset for Dairy Cattle Monitoring</h3>
+									<p><u>Hien Vu</u>, Omkar Prabhune, Unmesh Raskar, Dimuth Panditharatne, Hanwook Chung, Christopher Choi, and Younghyun Kim</br>
+									NeurIPS 2024, spotlight paper, acceptance rate 25.3%
+									<br/>
+									<a class="button small alt" href="https://engineering.purdue.edu/neis/research/projects/mmcows.html">Website</a>
+									<a class="button small alt" href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/6d8f3f71b22f9d2e9320d7bdb73acea7-Abstract-Datasets_and_Benchmarks_Track.html">Publisher</a>
+									<a class="button small alt" href="https://www.dropbox.com/scl/fi/v6la2ydf9biwo1w7e76ck/MmCows_dataset.pdf?rlkey=ay6d407gtlgrjuit8cy4yiatv&st=zfhsxdw7&dl=1">PDF main</a>
+									<a class="button small alt" href="https://www.dropbox.com/scl/fi/86fx179015w424iy36ehj/MmCows_supplementary.pdf?rlkey=79z3ykysdqgm76xk8qbhezvte&st=mymy14cp&dl=1">PDF sub</a>
+									<a class="button small alt" href="https://www.dropbox.com/scl/fi/g466wu7mhuygx9ybh5nr9/MmCows_poster.pdf?rlkey=vqf6qt4md3xd86frsl70i08h9&st=g1z36kzr&dl=1">Poster</a>
+									<a class="button small alt" href="files/misc/MmCows_slides.pdf">Slides</a>
+								</article>
+							</div>
+							</br>
+
+							<div class="list__item">
+								<article class="archive__item" itemscope="" itemtype="http://schema.org/CreativeWork">
+									<h3 class="archive__item-title" itemprop="headline" style="text-decoration:none; margin-bottom:-5px;">Subcutaneous Temperature Monitoring through Ear Tag for Heat Stress Detection in Dairy Cows</h3>
+									<p>Hanwook Chung, <u>Hien Vu</u>, Younghyun Kim, and Christopher Choi </br>
+									Biosystems Engineering 2023 
+									<br/>
+									<a class="button small alt" href="https://doi.org/10.1016/j.biosystemseng.2023.10.001">Publisher</a>
+									<a class="button small alt" href="https://www.dropbox.com/scl/fi/bzo64v2sgx4636b1y4cy0/BiosystemsEngineering23.pdf?rlkey=suqlbryxsiq9ffx7xlndlhn79&dl=1">PDF</a>
+								</article>
+							</div>
+							</br>
+
+
+							<div class="list__item">
+								<article class="archive__item" itemscope="" itemtype="http://schema.org/CreativeWork">
+									<h3 class="archive__item-title" itemprop="headline" style="text-decoration:none; margin-bottom:-5px;">eTag: An Energy-Neutral Ear Tag for Real-Time Body Temperature Monitoring of Dairy Cattle</h3>
+									<p><u>Hien Vu</u>, Hanwook Chung, Christopher Choi, and Younghyun Kim</br>
+									ACM MobiCom 2023, acceptance rate 24%
+									<br/>
+									<a class="button small alt" href="https://dl.acm.org/doi/10.1145/3570361.3613262">Publisher</a>
+									<a class="button small alt" href="https://www.dropbox.com/scl/fi/u3yf3z5c5z2ogj0otzvlh/MobiCom23.pdf?rlkey=tadvmqk7tgmmq2fmtlvgmvt2s&st=52aft6n7&dl=1">PDF</a>
+									<a class="button small alt" href="https://www.dropbox.com/scl/fo/f5gdgto2hhve1o1640eoi/AP4o-ZFN95jpjE65LvuLLLc?rlkey=qdwfuu2wbnz1fyqw66nadlu9f&dl=0">Slides</a>
+									<a class="button small alt" href="https://www.dropbox.com/scl/fo/f5gdgto2hhve1o1640eoi/AP4o-ZFN95jpjE65LvuLLLc?rlkey=qdwfuu2wbnz1fyqw66nadlu9f&dl=0">Poster</a>
+								</article>
+							</div>
+							</br>
+
+							<div class="list__item">
+								<article class="archive__item" itemscope="" itemtype="http://schema.org/CreativeWork">
+									<h3 class="archive__item-title" itemprop="headline" style="text-decoration:none; margin-bottom:-5px;">Simultaneous Internal Heating for Balanced Temperature and State-of-Charge Distribution in Lithium-ion Battery Packs</h3>
+									<p><u>Hien Vu</u> and Donghwa Shin </br>
+									Journal of Energy Storage 2023
+									<br/>
+									<a class="button small alt" href="https://www.sciencedirect.com/science/article/pii/S2352152X22025087">Publisher</a>
+									<a class="button small alt" href="https://www.dropbox.com/scl/fi/kjhqefb1laz0h1y8txrsi/PostHeating23.pdf?rlkey=leazy4vbnp7ljk88vvnotp41q&dl=1">PDF</a>
+								</article>
+							</div>
+							</br>
+
+							<div class="list__item">
+								<article class="archive__item" itemscope="" itemtype="http://schema.org/CreativeWork">
+									<h3 class="archive__item-title" itemprop="headline" style="text-decoration:none; margin-bottom:-5px;">An Attachable Battery–Supercapacitor Hybrid for Large Pulsed Load</h3>
+									<p>Nhat-An Nguyen, <u>Hien Vu</u>, Massoud Pedram, and Donghwa Shin</br>
+									IEEE Design & Test 2022
+									<br/>
+									<a class="button small alt" href="https://ieeexplore.ieee.org/document/9781313">Publisher</a>
+									<a class="button small alt" href="https://www.dropbox.com/scl/fi/e42y07o0tkmqw0n0k5g05/DesignTest22.pdf?rlkey=501d2us1dhv1zxigodxcxz9vx&dl=1">PDF</a>
+									<a class="button small alt" href="https://www.dropbox.com/scl/fi/unyqsobl6t9jusa9z1nhy/2021DACYFPoster.pdf?rlkey=rb84p8r9mmax59b5jw0qpudtx&dl=1">Poster</a>
+								</article>
+							</div>
+							</br>
+
+							<div class="list__item">
+								<article class="archive__item" itemscope="" itemtype="http://schema.org/CreativeWork">
+									<h3 class="archive__item-title" itemprop="headline" style="text-decoration:none; margin-bottom:-5px;">Scheduled Pre-heating of Li-ion Battery Packs for Balanced Temperature and State-ofcharge Distribution</h3>
+									<p><u>Hien Vu</u> and Donghwa Shin </br>
+									MDPI Energies 2020
+									<br/>
+									<a class="button small alt" href="https://www.mdpi.com/1996-1073/13/9/2212">Publisher</a>
+									<a class="button small alt" href="https://www.dropbox.com/scl/fi/8j5z20hqb0hktwez0y7qa/EnergiesMDPI20.pdf?rlkey=sarfchk9rmpiqit4yvjhrvvoq&dl=1">PDF</a>
+								</article>
+							</div>
+							</br>
+
+							<div class="list__item">
+								<article class="archive__item" itemscope="" itemtype="http://schema.org/CreativeWork">
+									<h3 class="archive__item-title" itemprop="headline" style="text-decoration:none; margin-bottom:-5px;">LQG Regulator for Control Moment Gyroscope based Balancing Systems</h3>
+									<p><u>Hien Vu</u>, Nhan Tran, Loan Pham-Nguyen, and Huy-Dung Han</br>
+									IEEE ICCE 2018
+									<br/>
+									<a class="button small alt" href="https://ieeexplore.ieee.org/document/8465717">Publisher</a>
+									<a class="button small alt" href="https://www.dropbox.com/scl/fi/9mo51dyjweuxpwpmbknub/ICCE18.pdf?rlkey=wq24t3b0f2wf6nn2pkbahjel5&dl=1">PDF</a>
+								</article>
+							</div>
+						</strong>
+
+					</section>
+
+					<!-- <section>
+						<header>
+							<h3>List</h3>
+						</header>
+						<p>
+							<ul>
+								<li>Item 1</li>
+
+							</ul>
+						</p>
+					</section> -->
+
+				</article>
+
+				<!-- <article class="box post" id="mentoring">
+					<header>
+						<h2>Professonal Services</h2>
+					</header>
+
+						<ul> <strong>
+							<li> Web co-chair for ISLPED 2026 (IEEE/ACM International Symposium on Low Power Electronics and Design) </li>
+							<li> Reviewer for NeurIPS 2025 (The Conference on Neural Information Processing System)</li>
+						</ul>	
+				</article>
+ -->
+				<!-- <article class="box post" id="mentoring">
+					<header>
+						<h2>Documents</h2>
+					</header>
+
+						<ul> <strong>
+							<li> My CV can be found here [<a href="files/CV_HienVu_academic.pdf">CV_HienVu</a>].</li>
+						</ul>	
+				</article> -->
+
+			</div>
+		</section>
+
+		<!-- Footer -->
+		<section id="footer">
+			<div class="container">
+				<div class="row">
+					<!-- <div class="col-8 col-12-medium">
+						<section>
+							<header>
+								<h2>Blandit nisl adipiscing</h2>
+							</header>
+							<ul class="dates">
+								<li>
+									<span class="date">Jan <strong>27</strong></span>
+									<h3><a href="#">Lorem dolor sit amet veroeros</a></h3>
+									<p>Ipsum dolor sit amet veroeros consequat blandit ipsum phasellus lorem consequat
+										etiam.</p>
+								</li>
+								<li>
+									<span class="date">Jan <strong>23</strong></span>
+									<h3><a href="#">Ipsum sed blandit nisl consequat</a></h3>
+									<p>Blandit phasellus lorem ipsum dolor tempor sapien tortor hendrerit adipiscing
+										feugiat lorem.</p>
+								</li>
+								<li>
+									<span class="date">Jan <strong>15</strong></span>
+									<h3><a href="#">Magna tempus lorem feugiat</a></h3>
+									<p>Dolore consequat sed phasellus lorem sed etiam nullam dolor etiam sed amet sit
+										consequat.</p>
+								</li>
+								<li>
+									<span class="date">Jan <strong>12</strong></span>
+									<h3><a href="#">Dolore tempus ipsum feugiat nulla</a></h3>
+									<p>Feugiat lorem dolor sed nullam tempus lorem ipsum dolor sit amet nullam
+										consequat.</p>
+								</li>
+								<li>
+									<span class="date">Jan <strong>10</strong></span>
+									<h3><a href="#">Blandit tempus aliquam?</a></h3>
+									<p>Feugiat sed tempus blandit tempus adipiscing nisl lorem ipsum dolor sit amet
+										dolore.</p>
+								</li>
+							</ul>
+						</section>
+					</div> -->
+					<!-- <div class="col-4 col-12-medium">
+						<section>
+							<header>
+								<h2>What's this all about?</h2>
+							</header>
+							<a href="#" class="image featured"><img src="files/images/pic10.jpg" alt="" /></a>
+							<p>
+								This is <strong>Dopetrope</strong> a free, fully responsive HTML5 site template by
+								<a href="http://twitter.com/ajlkn">AJ</a> for <a href="http://html5up.net/">HTML5 UP</a>
+								It's released for free under
+								the <a href="http://html5up.net/license/">Creative Commons Attribution</a> license so
+								feel free to use it for any personal or commercial project &ndash; just don't forget to
+								credit us!
+							</p>
+							<footer>
+								<ul class="actions">
+									<li><a href="#" class="button">Find out more</a></li>
+								</ul>
+							</footer>
+						</section>
+					</div> -->
+					<!-- <div class="col-4 col-6-medium col-12-small">
+						<section>
+							<header>
+								<h2>Tempus consequat</h2>
+							</header>
+							<ul class="divided">
+								<li><a href="#">Lorem ipsum dolor sit amet sit veroeros</a></li>
+								<li><a href="#">Sed et blandit consequat sed tlorem blandit</a></li>
+								<li><a href="#">Adipiscing feugiat phasellus sed tempus</a></li>
+								<li><a href="#">Hendrerit tortor vitae mattis tempor sapien</a></li>
+								<li><a href="#">Sem feugiat sapien id suscipit magna felis nec</a></li>
+								<li><a href="#">Elit class aptent taciti sociosqu ad litora</a></li>
+							</ul>
+						</section>
+					</div> -->
+					<!-- <div class="col-4 col-6-medium col-12-small">
+						<section>
+							<header>
+								<h2>Ipsum et phasellus</h2>
+							</header>
+							<ul class="divided">
+								<li><a href="#">Lorem ipsum dolor sit amet sit veroeros</a></li>
+								<li><a href="#">Sed et blandit consequat sed tlorem blandit</a></li>
+								<li><a href="#">Adipiscing feugiat phasellus sed tempus</a></li>
+								<li><a href="#">Hendrerit tortor vitae mattis tempor sapien</a></li>
+								<li><a href="#">Sem feugiat sapien id suscipit magna felis nec</a></li>
+								<li><a href="#">Elit class aptent taciti sociosqu ad litora</a></li>
+							</ul>
+						</section>
+					</div> -->
+					<div class="col-8 col-12-medium">
+						<section id="contact">
+							<header>
+								<h2>Contact</h2>
+							</header>
+							<ul class="contact">
+								<li>
+									<h3>Email</h3>
+									<p>hienvu [at] purdue.edu</p>
+								</li>
+								<li>
+									<h3>Address</h3>
+									<!-- <p style="color: #878382;"> -->
+									<p>
+										Electrical Engineering Building<br />
+										465 Northwestern Ave<br />
+										West Lafayette, IN, 47907
+									</p>
+								</li>
+
+							</ul>
+							<ul class="social">
+								<li><a class="icon brands fa-linkedin" href="https://www.linkedin.com/in/hienvuvg"><span class="label">LinkedIn</span></a></li>
+								<li><a class="icon brands fa-github" href="https://github.com/hienvuvg"><span class="label">Twitter</span></a></li>
+								<li><a class="icon brands fa-google" href="https://scholar.google.com/citations?user=TlFWZ8QAAAAJ&hl=en"><span class="label">Google Scholar</span></a></li>
+							</ul>
+						</section>
+					</div>
+					<div class="col-12">
+						<!-- Copyright -->
+						<div id="copyright">
+							<ul class="links">
+								<li>&copy; Hien Vu. All rights reserved.</li>
+								<li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+							</ul>
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</section>
+
+	</div>
+</body>
+
+	<!-- Scripts -->
+	<script src="assets/js/jquery.min.js"></script>
+	<script src="assets/js/jquery.dropotron.min.js"></script>
+	<script src="assets/js/browser.min.js"></script>
+	<script src="assets/js/breakpoints.min.js"></script>
+	<script src="assets/js/util.js"></script>
+	<script src="assets/js/main.js"></script>
+
+</html>
