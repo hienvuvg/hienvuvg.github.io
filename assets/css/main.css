@@ -2881,3 +2881,19 @@ input, select, textarea {
 		}
 
 	}
+
+/* HV: Info card (name, title, bio, icons) ====================== */
+/* Less white space under the title line, between the bio and the row of icons, and under that
+   row. The paragraph rule is for the empty paragraph that follows the bio text. */
+
+	#bio header {
+		margin-bottom: 0.7em;
+	}
+
+	#bio hvt p {
+		margin: 0;
+	}
+
+	#bio ul.social {
+		margin: 0.9em 0 0 0;
+	}
