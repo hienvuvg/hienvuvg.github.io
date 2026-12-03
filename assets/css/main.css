@@ -2897,3 +2897,62 @@ input, select, textarea {
 	#bio ul.social {
 		margin: 0.9em 0 0 0;
 	}
+
+/* HV: Icon labels and the CV tile ====================== */
+/* Every icon of a row shows its label under it while the pointer is on it. The label is the
+   text of the icon's <span class="label">. The CV tile shows the letters CV, because the icon
+   font has no icon for a CV. */
+
+	ul.social {
+		overflow: visible;
+	}
+
+	ul.social li {
+		vertical-align: top;
+	}
+
+	ul.social li a {
+		position: relative;
+		text-decoration: none;
+		vertical-align: top;
+	}
+
+	ul.social li a .label {
+		display: block;
+		position: absolute;
+		top: 100%;
+		left: 50%;
+		margin-top: 6px;
+		padding: 0.1em 0.6em;
+		border-radius: 4px;
+		background: #252122;
+		color: #ffffff;
+		font-size: 0.8em;
+		font-weight: 400;
+		line-height: 1.6em;
+		white-space: nowrap;
+		opacity: 0;
+		pointer-events: none;
+		z-index: 5;
+		-webkit-transform: translateX(-50%);
+		transform: translateX(-50%);
+		transition: opacity 0.15s ease;
+	}
+
+	ul.social li a:hover .label,
+	ul.social li a:focus .label {
+		opacity: 1;
+	}
+
+	ul.social li a.cv-tile:before {
+		content: 'CV';
+		font-family: 'Source Sans Pro', sans-serif;
+		font-weight: 900;
+		font-size: 1.6em;
+		line-height: 1.875em;
+		letter-spacing: 0.02em;
+	}
+
+	ul.social li a.cv-tile:hover {
+		background: #e53359;
+	}
