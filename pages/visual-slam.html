@@ -1,127 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Visual SLAM</title>
-	<style>
-		body {
-			font-family: sans-serif;
-			max-width: 950px; /* Define page width */
-			margin: 0 auto; /* Center the page */
-			padding: 20px; /* Add some padding */
-			background-color: #ffffff; /* Set background to white */
-			line-height: 1.5; 
-			font-size: 16px; 
-			font-weight: 300;
-		}
-        /*h1 {
-            font-size: 2em;
-        }
-        p {
-            font-size: 1em; 
-        }
-        code {
-            font-family: 'Consolas', monospace; 
-            background-color: #F4F6F9; 
-            padding: 2px 4px; 
-            border-radius: 4px; 
-        }*/
-        h1 {
-        	font-size: 2em; /* Font size for h1 */
-        }
-        p {
-        	font-size: 1em; /* Font size for paragraph */
-        }
-        pre {
-        	background-color: #F4F6F9; /* Background color for code block */
-        	padding: 10px; /* Padding for code block */
-        	border-radius: 4px; /* Rounded corners */
-        	overflow: auto; /* Enable scrolling if needed */
-        }
-        code {
-        	font-family: 'Consolas', monospace; /* Define font type for code */
-        	background-color: #F4F6F9;
-        	padding: 2px;
-        	font-size: 0.95em;
-        }
-        hr {
-        	border: none; /* Remove default border */
-        	height: 4px; /* Set height */
-        	background-color: #DADDED; /* Set color */
-        	margin: 20px 0; /* Set vertical margins */
-        }
-        .container {
-        	display: flex;
-        	width: 100%;
-        }
-        .text {
-        	flex: 1; /* 1/3 of the width */
-        	padding: 20px; /* Optional padding */
-        }
-        .image {
-        	flex: 2; /* 2/3 of the width */
-        	max-width: 66.67%; /* Ensures it doesn't exceed 2/3 */
-        }
-        img {
-        	width: 100%; /* Make the image responsive */
-        	height: auto; /* Maintain aspect ratio */
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real-Time 9-DOF IMU Fusion on RISC-V for AR/VR Pose Tracking</title>
+<meta name="description" content="An Extended Kalman Filter on a RISC-V microcontroller fuses a 9-DOF IMU for real-time head tracking in AR/VR, as part of a visual-inertial SLAM co-processor.">
+<link rel="stylesheet" href="project-page.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
-
 <body>
+<main>
+<h1>Real-Time 9-DOF IMU Fusion on RISC-V for AR/VR Pose Tracking</h1>
+<div class="content">
 
-	<div style="background-color: #f0f0f0; padding: 20px; margin-bottom: 20px; padding-top: 10px;padding-bottom: 10px;">
-		<p style="font-size: 22px; text-align: center;"><strong>Co-processor design of Visual-SLAM and IMU sensor fusion for AR-VR applications
-		</strong></p>
-	</div>
+<div class="pp-affil">Joint project of research institutes and industry &middot; 2020 to 2023</div>
 
-	<strong>Duration:</strong> 2020 to 2023 <br>
-	<strong>Type:</strong> Joint project between institutes and industry <br>
-	<strong>Description:</strong> Developing a SoC that performs real-time location tracking using data input from AR devices and Inertia Measurement Unit <br>
+<div class="project-icon-links">
+  <a href="https://www.youtube.com/watch?v=FiivFT2d-Vk" target="_blank"><i class="fa-brands fa-youtube"></i> Demo video</a>
+  <a href="https://www.youtube.com/watch?v=kWhskVpxc-k" target="_blank"><i class="fa-brands fa-youtube"></i> RISC-V demo</a>
+</div>
 
-	<strong>Content:</strong> Utilizing the Extended Kalman filter (EKF) for motion estimation and Parallel Tracking and Mapping (PTAM) to create detailed maps of indoor spaces.
+<div class="pp-fig" style="max-width: 720px;">
+<div class="pp-video">
+<iframe src="https://www.youtube.com/embed/FiivFT2d-Vk" title="Extended Kalman Filter (EKF) for a 9-DOF IMU" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+</div>
+<div class="pp-pills"><span class="pp-pill"><i class="fa-brands fa-youtube"></i> 26K+ views on YouTube</span></div>
+</div>
 
-	<!-- ----------------------------------------------------------- -->
-	<p><hr style="border: 1px; border-top: none; margin-bottom: 5px;"></p>
+<h2 id="overview">Overview</h2>
 
-	<div class="container">
-		<div class="text">
-			<h2>Parallel Mapping and Tracking (PTAM)</h2>
-			<p> </p>
-		</div>
-		<div class="image">
-			<img src="visual-slam/image_1.png" style="width:90%;"/>
-		</div>
-	</div>
+<p>An AR or VR headset has to know where the user's head points at every moment, and any delay or drift in that estimate makes the virtual scene swim. The project developed a co-processor that tracks the headset's position and orientation in real time, combining a visual SLAM pipeline with inertial sensing.</p>
 
-	<!-- ----------------------------------------------------------- -->
-	<p><hr style="border: 1px; border-top: none; margin-bottom: 5px;"></p>
+<p>We implemented an Extended Kalman Filter that fuses the accelerometer, gyroscope and magnetometer of a 9-DOF inertial measurement unit into a drift-corrected 3D orientation, in real time on a RISC-V microcontroller. The filter was optimized for the microcontroller's limited resources and then integrated into a custom chip design.</p>
 
-	<div class="container">
-		<div class="text">
-			<h2>User head motion tracking</h2>
-			<p> </p>
-		</div>
-		<div class="image">
-			<img src="visual-slam/image_2.png" style="width:110%;"/>
-		</div>
-	</div>
+<h2 id="how-it-works">How It Works</h2>
 
-	<!-- ----------------------------------------------------------- -->
-	<p><hr style="border: 1px; border-top: none; margin-bottom: 5px;"></p>
+<p><strong>Head tracking.</strong> The gyroscope follows fast rotations but drifts over time, and the accelerometer and the magnetometer give absolute references to gravity and to north but are noisy. The filter weighs the three by their reliability at each step and outputs the head's orientation as a quaternion.</p>
 
-	<h2>Demo</h2>
-	<div style="display: flex; justify-content: center;">
-	<!-- <iframe width="800" height="500" src="https://www.youtube.com/embed/kWhskVpxc-k?si=6OY9vecSKLB-B1u1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> -->
-	<iframe width="560" height="315" src="https://www.youtube.com/embed/FiivFT2d-Vk?si=uqnNpBORM9B1cVKd" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-	</div>
+<div class="pp-fig" style="max-width: 560px;">
+<img src="visual-slam/image_1.png" alt="Head tracking: the IMU and magnetometer data of a headset go into the head tracking algorithm, which outputs the position of the head to the CPU">
+<div class="pp-cap">Head tracking from the IMU of a headset.</div>
+</div>
 
-	<br>
+<p><strong>Visual-inertial tracking.</strong> The filter was integrated with Parallel Tracking and Mapping (PTAM), which detects features in the camera images, estimates the motion between frames and updates a map of the room.</p>
 
-	<br>
-	
+<div class="pp-fig" style="max-width: 760px;">
+<img src="visual-slam/image_2.png" alt="The localization and mapping algorithm: convert the image format, predict the posture, detect features, calculate the movements, update the posture and update the map">
+<div class="pp-cap">Localization and mapping pipeline.</div>
+</div>
 
+<h2 id="demos">Demos</h2>
+
+<div class="pp-fig" style="max-width: 640px;">
+<div class="pp-video">
+<iframe src="https://www.youtube.com/embed/kWhskVpxc-k" title="EKF for a 9-DOF IMU on a RISC-V MCU" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+</div>
+<div class="pp-cap">The filter running on a RISC-V microcontroller.</div>
+</div>
+
+</div>
+</main>
+<footer>
+<div><a href="../index.html#projects" style="color: inherit;">Hien Vu</a></div>
+</footer>
 </body>
 </html>

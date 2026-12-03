@@ -1,196 +1,95 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>CWB HEESS</title>
-	<style>
-		body {
-			font-family: sans-serif;
-			max-width: 950px; /* Define page width */
-			margin: 0 auto; /* Center the page */
-			padding: 20px; /* Add some padding */
-			background-color: #ffffff; /* Set background to white */
-			line-height: 1.5; 
-			font-size: 16px; 
-			font-weight: 300;
-		}
-        /*h1 {
-            font-size: 2em;
-        }
-        p {
-            font-size: 1em; 
-        }
-        code {
-            font-family: 'Consolas', monospace; 
-            background-color: #F4F6F9; 
-            padding: 2px 4px; 
-            border-radius: 4px; 
-        }*/
-        h1 {
-        	font-size: 2em; /* Font size for h1 */
-        }
-        p {
-        	font-size: 1em; /* Font size for paragraph */
-        }
-        pre {
-        	background-color: #F4F6F9; /* Background color for code block */
-        	padding: 10px; /* Padding for code block */
-        	border-radius: 4px; /* Rounded corners */
-        	overflow: auto; /* Enable scrolling if needed */
-        }
-        code {
-        	font-family: 'Consolas', monospace; /* Define font type for code */
-        	background-color: #F4F6F9;
-        	padding: 2px;
-        	font-size: 0.95em;
-        }
-        hr {
-        	border: none; /* Remove default border */
-        	height: 4px; /* Set height */
-        	background-color: #DADDED; /* Set color */
-        	margin: 20px 0; /* Set vertical margins */
-        }
-        .container {
-        	display: flex;
-        	width: 100%;
-        }
-        .text {
-        	flex: 1; /* 1/3 of the width */
-        	padding: 20px; /* Optional padding */
-        }
-        .image {
-        	flex: 2; /* 2/3 of the width */
-        	max-width: 66.67%; /* Ensures it doesn't exceed 2/3 */
-        }
-        img {
-        	width: 100%; /* Make the image responsive */
-        	height: auto; /* Maintain aspect ratio */
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>840W Conformal Wearable Power System</title>
+<meta name="description" content="A battery–supercapacitor power system in the flexible form of a wearable battery, delivering 840 W pulses, taken from prototype to DoD technology transfer.">
+<link rel="stylesheet" href="project-page.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
-
 <body>
+<main>
+<h1>840W Conformal Wearable Power System</h1>
+<div class="content">
 
-	<div style="background-color: #f0f0f0; padding: 20px; margin-bottom: 20px; padding-top: 10px;padding-bottom: 10px;">
-		<p style="font-size: 31px; text-align: center;"><strong>Conformal Wearable Battery (CWB)</strong></p>
-	</div>
+<div class="pp-affil">EC Lab, Soongsil University, with ADA Technologies, Inc. (USA) &middot; 2018 to 2020</div>
+<div class="subtitle">Prototype to DoD technology transfer</div>
 
+<div class="project-icon-links">
+  <a href="https://ieeexplore.ieee.org/document/9781313" target="_blank"><i class="fa-solid fa-file-lines"></i> Paper</a>
+  <a href="https://www.dropbox.com/scl/fi/e42y07o0tkmqw0n0k5g05/DesignTest22.pdf?rlkey=501d2us1dhv1zxigodxcxz9vx&dl=1" target="_blank"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+  <a href="https://www.dropbox.com/scl/fi/unyqsobl6t9jusa9z1nhy/2021DACYFPoster.pdf?rlkey=rb84p8r9mmax59b5jw0qpudtx&dl=1" target="_blank"><i class="fa-solid fa-image"></i> Poster</a>
+  <a href="#citation"><i class="fa-solid fa-quote-right"></i> BibTeX</a>
+</div>
 
-	<strong>Duration:</strong> 2018 to 2020
+<div class="pp-fig" style="max-width: 720px;">
+<img src="cwb-heess/Picture1.png" alt="A soldier's equipment powered by a conformal wearable battery that holds battery cells, supercapacitor cells and the hybrid electronics, and bends with the body">
+<div class="pp-lead">A battery and a supercapacitor bank in one flexible, wearable pack that delivers 840 W pulses.</div>
+</div>
 
-	<br>
+<h2 id="overview">Overview</h2>
 
-	<strong>Type:</strong> A joint project with ADA Technologies, Inc., USA, Phase II STTR NSF
+<p>A soldier's equipment, from night-vision cameras to radios, runs on a conformal wearable battery, a thin pack that bends with the body. Some loads draw short bursts of high current, which a battery alone supplies only with high stress and loss. Supercapacitors deliver such bursts easily, and the challenge is to combine both in a pack that stays thin, light and flexible.</p>
 
-	<br>
+<p>We built a battery–supercapacitor power system in that form. It delivers 70 A at 12 V in repeated 5-second pulses, while the battery's own current stays below 30 A. The design went from the first prototype through DoD qualification testing, passed all requirements, and was transferred to a defense contractor.</p>
 
-	<strong>Description:</strong> A wearable battery using a supercapacitor-based hybrid power system that can provide ~1kW in 5 seconds
+<h2 id="how-it-works">How It Works</h2>
 
-	<br>
+<div class="pp-fig" style="max-width: 640px;">
+<img src="cwb-heess/Picture2.png" alt="System architecture: a lithium-ion battery and a lithium-ion capacitor joined on a DC bus through a DC-DC converter, with a measurement system and a hybrid control algorithm">
+<div class="pp-cap">System architecture.</div>
+</div>
 
-	<strong>Poster:</strong> <a href="https://www.dropbox.com/scl/fi/unyqsobl6t9jusa9z1nhy/2021DACYFPoster.pdf?rlkey=rb84p8r9mmax59b5jw0qpudtx&dl=1">An Optimal Control Scheme for Hybrid Power System
-with Synchronous Buck Converter, DAC Young Fellow 2021</a>
+<p><strong>One converter for both directions.</strong> A hybrid system usually needs a charger for the supercapacitors and a separate converter to discharge them, and a thin wearable pack has no room for both. We control a multiphase synchronous buck converter so that it works as a bidirectional current regulator. It charges the supercapacitor pack during low load and discharges it into the load during a burst, so the battery supplies only a limited share of the current.</p>
 
-	<!-- ----------------------------------------------------------- -->
-	<p><hr style="border: 1px; border-top: none; margin-bottom: 5px;"></p>
+<p><strong>Four-state control.</strong> The controller switches between four states by the load current and the voltages of the battery and the supercapacitors: off, charging the supercapacitors, discharging the battery while charging the supercapacitors, and discharging both into the load. This keeps the output continuous across idle periods and bursts.</p>
 
-	<h2>Application</h2>
-	<div align="center">
-		<img src="cwb-heess/Picture1.png" style="width:100%; height:auto; max-width:100%; margin-bottom:15px;" />
-	</div>
+<div class="pp-fig" style="max-width: 600px;">
+<img src="cwb-heess/Picture3.png" alt="Four-state control policy: off, charge supercapacitors, discharge battery and charge supercapacitors, discharge battery and supercapacitors, with the transitions between them">
+<div class="pp-cap">Four-state control policy.</div>
+</div>
 
-	<!-- ----------------------------------------------------------- -->
-	<p><hr style="border: 1px; border-top: none; margin-bottom: 5px;"></p>
+<p><strong>Flexible hardware.</strong> The electronics are split into three boards of 55 mm by 38 mm, a controller and two converter stages, joined by ultra-flexible power cables. The chain bends with the battery pack, so the whole system fits the conformal form of the wearable battery.</p>
 
-	<div class="container">
-		<div class="text">
-			<h2>System Architecture</h2>
-			<p>Using a modified synchronous buck converter to control the energy flow between a battery pack and a supercapacitor pack to provide a short burst of high-current electrical power while maintaining the continuous power supply during off-stage. </p>
-		</div>
-		<div class="image">
-			<img src="cwb-heess/Picture2.png" style="width:90%;"/>
-		</div>
-	</div>
+<div class="pp-fig" style="max-width: 900px;">
+<div class="pp-row">
+<div style="flex: 1.61;"><img src="cwb-heess/Picture4.jpg" alt="Test bench with a battery pack, a supercapacitor bank and the converter boards" style="border-radius: 5px;"><div class="pp-note">Test bench</div></div>
+<div style="flex: 3.21;"><img src="cwb-heess/flexible.jpg" alt="The chain of three converter boards being bent by hand" style="border-radius: 5px;"><div class="pp-note">Flexible converter chain</div></div>
+</div>
+</div>
 
-	<!-- ----------------------------------------------------------- -->
-	<p><hr style="border: 1px; border-top: none; margin-bottom: 5px;"></p>
+<h2 id="results">Results</h2>
 
-	<div class="container">
-		<div class="text">
-			<h2>Control Policy</h2>
-			<p>A four-state control policy is proposed to ensure the realiable output power and continuous power supply during different stages of operation.</p>
-		</div>
-		<div class="image">
-			<img src="cwb-heess/Picture3.png" style="width:95%;"/>
-		</div>
-	</div>
+<div class="pp-fig" style="max-width: 900px;">
+<div class="pp-scenario">Discharge tests</div>
+<div class="pp-row">
+<div style="flex: 1.89;"><div class="pp-chart">One 5-second pulse at 70 A</div><img src="cwb-heess/Picture7.png" alt="Plot of the battery, converter and load currents during one 5-second pulse: the load draws about 72 A, the battery about 29 A and the converter about 44 A"></div>
+<div style="flex: 1.31;"><div class="pp-chart">Repeated pulses of about 800 W</div><img src="cwb-heess/pulses.png" alt="Plot of the output power over 150 seconds with five pulses of about 800 W"></div>
+</div>
+</div>
 
+<p>In a pulse the supercapacitors supply most of the load current, and the battery stays below 30 A. Under repeated maximum pulses the converter's temperature settles at 54 °C, within the safe range of all components.</p>
 
-	<!-- ----------------------------------------------------------- -->
-	<p><hr style="border: 1px; border-top: none; margin-bottom: 5px;"></p>
+<p>The <a href="https://ieeexplore.ieee.org/document/9781313" target="_blank">paper</a> has the design of the hybrid module, the prototypes and the full measurements.</p>
 
-	<div class="container">
-		<div class="text">
-			<h2>Test Bench</h2>
-			<p>Testing the hybrid power system with a battery  pack and a supercapacitor pack.</p>
-		</div>
-		<div class="image">
-			<img src="cwb-heess/Picture4.jpg">
-		</div>
-	</div>
+<h2 id="citation">Citation</h2>
 
-	<!-- ----------------------------------------------------------- -->
-	<p><hr style="border: 1px; border-top: none; margin-bottom: 5px;"></p>
+<pre><code>@article{nguyen2022attachable,
+  author  = {Nguyen, Nhat-An and Vu, Hien and Pedram, Massoud and Shin, Donghwa},
+  title   = {An Attachable Battery--Supercapacitor Hybrid for Large Pulsed Load},
+  journal = {IEEE Design \&amp; Test},
+  volume  = {39},
+  number  = {5},
+  pages   = {62--69},
+  year    = {2022},
+  doi     = {10.1109/MDAT.2022.3177709}
+}</code></pre>
 
-
-	<div class="container">
-		<div class="text">
-			<h2>System Integration</h2>
-			<p>(a) Battery structure <br> 
-				(b) Required movement of edges <br> 
-			(c) Customized circuitry (6-layer PCB)</p>
-		</div>
-		<div class="image">
-			<img src="cwb-heess/Picture5.png" style="width:110%;"/>
-		</div>
-	</div>
-
-
-	<!-- ----------------------------------------------------------- -->
-	<p><hr style="border: 1px; border-top: none; margin-bottom: 5px;"></p>
-
-	<div class="container">
-		<div class="text">
-			<h2>Experimental Results</h2>
-			<p>Discharge results at 12V 70A in 5 seconds.</p>
-		</div>
-		<div class="image">
-			<img src="cwb-heess/Picture7.png" style="width:73%;"/>
-		</div>
-	</div>
-
-	<!-- ----------------------------------------------------------- -->
-	<!-- <p><hr style="border: 1px; border-top: none; margin-bottom: 5px;"></p>
-
-	<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;">
-		<div style="width: 420px; text-align: center;">
-			<img src="cwb-heess/Picture4.png" style="width: 100%; height: auto; margin-bottom: 15px;" />
-		</div>
-		<div style="width: 420px; text-align: center;">
-			<img src="cwb-heess/Picture4.png" style="width: 100%; height: auto; margin-bottom: 15px;" />
-		</div>
-	</div> -->
-
-
-	<br>
-
-	<br>
-
-	<br>
-
-	<br>
-
-
+</div>
+</main>
+<footer>
+<div><a href="../index.html#projects" style="color: inherit;">Hien Vu</a></div>
+</footer>
 </body>
 </html>
