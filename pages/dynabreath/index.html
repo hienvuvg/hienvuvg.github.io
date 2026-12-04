@@ -129,9 +129,9 @@ footer { padding: 2rem 1.25rem 2.5rem; border-top: 1px solid #e4e7eb; text-align
 </div>
 <h2 id="how-it-works">How It Works</h2>
 <p>DynaBreath runs in real time on an embedded board (Nvidia Jetson AGX Orin) with a commodity radar (TI IWR1843). Its pipeline has three modules.</p>
-<div class="pp-fig" style="max-width: 540px;">
+<div class="pp-fig" style="max-width: 800px;">
 <img src="media/overview.png" alt="Overview of the DynaBreath pipeline: data collection, torso pose tracking and respiration estimation">
-<div class="pp-cap">System overview.</div>
+<div class="pp-cap">System overview of DynaBreath</div>
 </div>
 <p><strong>Torso pose estimation.</strong> The torso-centric frame needs the torso&rsquo;s position during the very motion that it has to cancel. A tracker estimates five torso joints from the radar&rsquo;s ordinary point cloud, which is too sparse for breathing and sufficient to locate a person. Separate branches for posture and position, both learning over time, keep the frame stable.</p>
 <p><strong>Dense point cloud generation.</strong> Breathing shows only when many points cover the torso, and the standard radar pipeline keeps just the strongest reflections. DynaBreath lets the tracked torso region decide what is kept, which retains the weak reflections too. A refined elevation estimate and a compensation for body motion place the points accurately.</p>
@@ -139,7 +139,7 @@ footer { padding: 2rem 1.25rem 2.5rem; border-top: 1px solid #e4e7eb; text-align
 <h2 id="results">Results</h2>
 <p>We tested DynaBreath on 15 subjects in three rooms under motion that never stops: a chair that oscillates at breathing rates, free movement around the room, and everyday activities at a desk.</p>
 <!-- One row of photos at equal height: each flex value is the photo's width divided by its height. -->
-<div class="pp-fig" style="max-width: 760px;">
+<div class="pp-fig" style="max-width: 1000px;">
 <div class="pp-photos">
 <div style="flex: 1.134;"><img src="media/setup_chair.jpg" alt="A subject sitting on a motorized chair in front of the radar"><div class="pp-note">Oscillating chair</div></div>
 <div style="flex: 1.117;"><img src="media/setup_walking.jpg" alt="A subject walking in the activity area"><div class="pp-note">Moving in the room</div></div>
