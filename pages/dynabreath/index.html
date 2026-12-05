@@ -105,8 +105,24 @@ footer { padding: 2rem 1.25rem 2.5rem; border-top: 1px solid #e4e7eb; text-align
 <h2 id="overview">Overview</h2>
 <p>Respiration rate is one of the earliest indicators of a change in a person&rsquo;s physiological state, and it is most valuable when it is monitored continuously and without contact. A mmWave radar senses the motion of the chest through clothing and captures no image. Existing radar systems, however, lose accuracy and reliability when the person keeps moving.</p>
 <p>DynaBreath is built for people in motion. It processes the signal of a commodity radar in 3D, in a frame that moves with the torso. Compared with the strongest of six baselines, it reduces the respiration rate error by 3× and delivers a usable waveform up to 6.2× more often.</p>
+<h2 id="the-problem-body-motion-in-the-breathing-band">The Problem: Body Motion in the Breathing Band</h2>
+<p>Conventional systems reduce the radar signal to a 1D phase trace. Body motion shares the frequency band of breathing and is larger, so no filter can separate the two in that trace. The motion also carries the body across the radar&rsquo;s range bins, and every bin change breaks the phase signal that these systems track.</p>
+<!-- problem.mp4: code/website/make_dynabreath_problem.py in the slides repository. -->
+<div class="pp-fig" style="max-width: 850px;">
+<video autoplay loop muted playsinline width="1220" height="450" aria-label="The problem, step by step: a person breathes on a chair that oscillates in front of a radar, the body displacement is larger than the respiration at a similar rate, and in the spectrogram of the radar's phase trace a conventional estimator follows the body motion while the true respiration rate changes">
+  <source src="media/problem.mp4" type="video/mp4">
+</video>
+<div class="pp-cap">Respiration signal is buried under body motion in the same frequency band</div>
+</div>
+<!-- range_bins.mp4: code/website/make_dynabreath_range_bins.py in the slides repository. -->
+<div class="pp-fig" style="max-width: 850px;">
+<video autoplay loop muted playsinline width="1220" height="450" aria-label="The second problem, step by step: the radar resolves range in bins of about 4 cm, the phase is tracked in the one bin that holds the chest, a person who walks toward the radar and back traverses many bins, every bin change breaks the phase signal, and the tracked phase has nothing of the respiration left">
+  <source src="media/range_bins.mp4" type="video/mp4">
+</video>
+<div class="pp-cap">A moving subject traverses multiple range bins, which breaks coherent phase tracking</div>
+</div>
 <h2 id="core-insight-breathing-and-body-motion-differ-in-geometry">Core Insight: Breathing and Body Motion Differ in Geometry</h2>
-<p>Conventional systems reduce the radar signal to a 1D phase trace. Body motion shares the frequency band of breathing and is larger, so no filter can separate the two in that trace. In 3D they differ at any frequency: body motion shifts the whole torso, and breathing deforms the chest locally. DynaBreath re-expresses the radar&rsquo;s point cloud in a torso-centric frame, where the shift cancels and the breathing remains.</p>
+<p>In 3D, breathing and body motion differ at any frequency: body motion shifts the whole torso, and breathing deforms the chest locally. DynaBreath re-expresses the radar&rsquo;s point cloud in a torso-centric frame, where the shift cancels and the breathing remains.</p>
 <div class="pp-fig" style="max-width: 640px;">
 <div class="pp-grid">
 <div class="pp-tile">
@@ -125,7 +141,7 @@ footer { padding: 2rem 1.25rem 2.5rem; border-top: 1px solid #e4e7eb; text-align
 <div class="pp-note">Only breathing remains</div>
 </div>
 </div>
-<div class="pp-cap">Concept animation. Color: displacement by breathing.</div>
+<div class="pp-cap">Torso-centric transformation helps keep the torso area stable</div>
 </div>
 <h2 id="how-it-works">How It Works</h2>
 <p>DynaBreath runs in real time on an embedded board (Nvidia Jetson AGX Orin) with a commodity radar (TI IWR1843). Its pipeline has three modules.</p>
